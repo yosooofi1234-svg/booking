@@ -75,7 +75,6 @@ h2{font-size:24px;line-height:1.3;margin:6px 0 4px}
 .sum div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sum div:last-child{border:0}.sum span{color:var(--mute)}.sum b{text-align:end}
 .done{text-align:center;padding-top:40px}
-.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px auto 0;max-width:320px;min-height:54px;border-radius:16px;background:#25D366;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .done .ok{width:92px;height:92px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 16px;font-size:44px;color:var(--g)}
 .screen{animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateX(-14px)}}
@@ -128,7 +127,7 @@ ${S.day===null?'':`<p class="lbl">الأوقات المتاحة</p><div class="t
 <div><span>الجلسة</span><b>${esc(S.svc)}</b></div><div><span>الطريقة</span><b>${esc(S.way)}</b></div>
 <div><span>الموعد</span><b>${dn[d.getDay()]} ${d.getDate()} ${mn[d.getMonth()]} • ${esc(S.time)}</b></div>
 <div><span>الاسم</span><b>${esc(S.name)}</b></div><div><span>الجوال</span><b dir="ltr">${esc(S.phone)}</b></div><div><span>المنطقة</span><b>${esc(S.region)}</b></div></div>`},
-()=>{const d=days[S.day];const when=d?`${dn[d.getDay()]} ${d.getDate()} ${mn[d.getMonth()]} • ${S.time}`:'';const msg=`السلام عليكم، حجزت موعد وأبي أأكده:\nالاسم: ${S.name}\nالجلسة: ${S.svc}\nالطريقة: ${S.way}\nالموعد: ${when}`;return `<div class="done"><div class="ok">✓</div><h2>تم استلام حجزك</h2><p class="sub">بنتواصل معك على جوالك لتأكيد الموعد.<br>نتمنى لك كل خير 🌿</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/966532579170?text=${encodeURIComponent(msg)}">أكّد حجزك على واتساب</a></div>`}
+()=>`<div class="done"><div class="ok">✓</div><h2>تم استلام حجزك</h2><p class="sub">بنتواصل معك على جوالك لتأكيد الموعد.<br>نتمنى لك كل خير 🌿</p></div>`
 ];
 const labels=['ابدأ الحجز','التالي','التالي','التالي','مراجعة الحجز','تأكيد الحجز','حجز جديد'];
 function valid(){if(step===1)return!!S.svc;if(step===2)return!!S.way;if(step===3)return S.day!==null&&!!S.time;return true}

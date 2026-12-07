@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حجز جلسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادي، مطمّن، خاص
+   IDEA: تطبيق استشارات صحية على شاشة جوال
+   PICTURE: الشاشة نفسها، خطوة وحدة كل مرة
+   COLOUR/TYPE: أخضر #0F6E56 سائد، نعناعي داعم، رملي للزر؛ IBM Plex Sans Arabic
+   LAYOUT: إطار جوال بالنص على الديسكتوب، ملء الشاشة على الجوال */
+:root{--g:#0F6E56;--g2:#0a4d3d;--mint:#E1F5EE;--line:#DCEDE6;--ink:#14231e;--mute:#62756e;--sand:#E9B872;--bg:#EEF3F1;--card:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 12px}
+.note{position:fixed;top:8px;inset-inline:0;text-align:center;font-size:12px;color:var(--mute)}
+.phone{width:390px;max-width:100%;height:800px;max-height:calc(100vh - 48px);background:#F7FAF9;border-radius:38px;box-shadow:0 30px 70px rgba(8,60,48,.18),0 0 0 10px #fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+@media(max-width:480px){body{padding:0}.phone{border-radius:0;height:100vh;max-height:none;box-shadow:none}.note{display:none}}
+.top{padding:18px 20px 10px;display:flex;align-items:center;gap:12px}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:18px;color:var(--g)}
+.back[hidden]{visibility:hidden;display:grid}
+.prog{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .35s ease}
+.stepn{font-size:13px;color:var(--mute);white-space:nowrap}
+.body{flex:1;overflow-y:auto;padding:6px 20px 20px}
+.foot{padding:12px 20px 22px;background:linear-gradient(transparent,#F7FAF9 30%)}
+.btn{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--g);color:#fff;font:600 17px "IBM Plex Sans Arabic",Tahoma;cursor:pointer;transition:opacity .2s,transform .1s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.back:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+h2{font-size:24px;line-height:1.3;margin:6px 0 4px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 18px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;border-radius:26px;padding:22px 20px 20px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);top:-90px;left:-70px}
+.hero img{width:96px;height:96px;border-radius:50%;border:4px solid rgba(255,255,255,.9);object-fit:cover;display:block;margin:0 auto 10px}
+.hero b{font-size:20px;display:block}.hero span{color:#BFE9D9;font-size:14px}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 14px;font-size:13px}
+.stats strong{display:block;font-size:18px}
+.team{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--g2)}
+.team em{font-style:normal;width:36px;height:36px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.bio{margin-top:12px;font-size:14px;color:var(--mute);line-height:1.9}
+.priv{margin-top:12px;background:var(--mint);border-radius:16px;padding:12px 14px;font-size:13px;color:#085041}
+/* options */
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%;transition:border-color .2s,box-shadow .2s}
+.opt .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:21px}
+.opt b{display:block;font-size:16px}.opt small{display:block;color:var(--mute);font-size:13px;line-height:1.6}
+.opt .ck{margin-inline-start:auto;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--g);box-shadow:0 6px 18px rgba(15,110,86,.12)}
+.opt[aria-pressed=true] .ck{background:var(--g);border-color:var(--g)}
+.opts.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two .opt{flex-direction:column;text-align:center;padding:16px 8px}.opts.two .ck{display:none}
+/* dates */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 0;width:64px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.chip small{display:block;font-size:12px;color:var(--mute)}.chip b{font-size:19px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.chip[aria-pressed=true] small{color:#CDEFE2}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.times .chip{width:auto;padding:12px 0;font-weight:600}
+.chip[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.lbl{font-weight:600;font-size:15px;margin:16px 0 8px}
+/* form */
+.f{margin-bottom:12px}.f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.f label i{font-style:normal;color:var(--mute);font-weight:400}
+.f input,.f select{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:16px "IBM Plex Sans Arabic",Tahoma;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--g)}
+.err{color:#B3261E;font-size:12px;margin-top:4px;display:none}.f.bad .err{display:block}.f.bad input{border-color:#B3261E}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer;margin-top:6px}
+.consent input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}
+/* review */
+.sum{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 16px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border:0}.sum span{color:var(--mute)}.sum b{text-align:end}
+.done{text-align:center;padding-top:40px}
+.done .ok{width:92px;height:92px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 16px;font-size:44px;color:var(--g)}
+.screen{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <button class="back" id="back" aria-label="رجوع" hidden>→</button>
+    <div class="prog" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+    <span class="stepn" id="stepn"></span>
+  </div>
+  <div class="body" id="body"></div>
+  <div class="foot"><button class="btn" id="next">ابدأ الحجز</button></div>
+</div>
+<script>
+{
+const S={svc:'',way:'',day:null,time:'',name:'',phone:'',region:'',email:'',ok:false};
+const svcs=[['🧭','استشارة أولية','جلسة تعارف وتقييم للحالة ورسم الخطة المناسبة'],['👤','جلسة فردية','جلسات علاجية خاصة للتعافي ومنع الانتكاسة'],['👨‍👩‍👧','جلسة أسرية','دعم الأسرة وتوجيهها في التعامل مع المدمن'],['🏠','رعاية منزلية','متابعة ودعم للمتعافي داخل بيئته المنزلية'],['🤝','رعاية لاحقة','دعم مستمر بعد البرنامج العلاجي'],['🔁','استشارة متابعة','متابعة التقدّم وتعديل الخطة']];
+const ways=[['🏥','حضوري'],['💻','عن بُعد'],['📞','مكالمة']];
+const wayVal={'حضوري':'حضوري','عن بُعد':'عن بُعد (اتصال مرئي)','مكالمة':'مكالمة هاتفية'};
+const FORM='263373961123053';const t24={'4:00 م':'16:00','4:45 م':'16:45','5:30 م':'17:30','6:15 م':'18:15','7:00 م':'19:00','7:45 م':'19:45'};const tEn={'4:00 م':'4:00 PM','4:45 م':'4:45 PM','5:30 م':'5:30 PM','6:15 م':'6:15 PM','7:00 م':'7:00 PM','7:45 م':'7:45 PM'};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let avail=null,sending=false;
+const regions=['الرياض','مكة المكرمة','المدينة المنورة','القصيم','الشرقية','عسير','تبوك','حائل','الحدود الشمالية','جازان','نجران','الباحة','الجوف','خارج المملكة'];
+const times=['4:00 م','4:45 م','5:30 م','6:15 م','7:00 م','7:45 م'];
+const dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const mn=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const days=[];{const d=new Date();d.setHours(12,0,0,0);while(days.length<12){if(d.getDay()<=4)days.push(new Date(d));d.setDate(d.getDate()+1)}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let step=0;const N=6;
+const body=document.getElementById('body'),next=document.getElementById('next'),back=document.getElementById('back'),bar=document.getElementById('bar'),stepn=document.getElementById('stepn');
+const views=[
+()=>`<div class="hero"><img src="https://www.jotform.com/uploads/yosoofi1234/form_files/ali-albishi-6b16009a0d6917.68652650.jpg" alt=""><b>أ/ علي شتوي البيشي</b><span>معالج إدمان</span><div class="stats"><div><strong>7</strong>سنوات خبرة</div><div><strong>6</strong>مؤهلات</div></div></div>
+<div class="team"><em>👥</em>فريقنا يضم أخصائيًا نفسيًا وأخصائيًا اجتماعيًا</div>
+<p class="bio">معالج إدمان بخبرة 7 سنوات في علاج الإدمان والوقاية والتوعية. المدير التنفيذي لجمعية بصيرة للتعافي، ومعالج في شركة قويم.</p>
+<div class="priv">🔒 كل ما تشاركه معنا سري تمامًا، ولا يطّلع عليه إلا المعالج.</div>`,
+()=>`<h2>وش نوع الجلسة؟</h2><p class="sub">اختر اللي يناسبك، وتقدر تغيّره بعدين</p><div class="opts">${svcs.map(([i,t,d])=>`<button class="opt" data-k="svc" data-v="${t}" aria-pressed="${S.svc===t}"><span class="ic">${i}</span><span><b>${t}</b><small>${d}</small></span><span class="ck">✓</span></button>`).join('')}</div>`,
+()=>`<h2>كيف تبي الجلسة؟</h2><p class="sub">${esc(S.svc)}</p><div class="opts two">${ways.map(([i,t])=>`<button class="opt" data-k="way" data-v="${t}" aria-pressed="${S.way===t}"><span class="ic">${i}</span><b>${t}</b></button>`).join('')}</div>`,
+()=>`<h2>اختر الموعد</h2><p class="sub">الأحد – الخميس، بتوقيت الرياض</p><div class="days">${days.map((d,i)=>`<button class="chip" data-k="day" data-v="${i}" aria-pressed="${S.day===i}"><small>${dn[d.getDay()]}</small><b>${d.getDate()}</b><small>${mn[d.getMonth()]}</small></button>`).join('')}</div>
+${S.day===null?'':`<p class="lbl">الأوقات المتاحة</p><div class="times">${times.map(t=>{const a=avail&&avail[ymd(days[S.day])];const off=a&&a[tEn[t]]===false;return `<button class="chip" data-k="time" data-v="${t}" aria-pressed="${S.time===t}" ${off?'disabled title="محجوز"':''}>${t}</button>`}).join('')}</div>`}`,
+()=>`<h2>بياناتك</h2><p class="sub">عشان نأكد معك الموعد</p>
+<div class="f" id="fn"><label for="name">الاسم</label><input id="name" autocomplete="name" value="${esc(S.name)}"><div class="err">اكتب اسمك</div></div>
+<div class="f" id="fp"><label for="phone">رقم الجوال</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" value="${esc(S.phone)}"><div class="err">رقم الجوال 10 أرقام ويبدأ بـ 05</div></div>
+<div class="f" id="fr"><label for="region">المنطقة</label><select id="region"><option value="">اختر منطقتك</option>${regions.map(r=>`<option ${S.region===r?'selected':''}>${r}</option>`).join('')}</select><div class="err">اختر منطقتك</div></div>
+<div class="f"><label for="email">البريد الإلكتروني <i>(اختياري)</i></label><input id="email" type="email" dir="ltr" style="text-align:right" value="${esc(S.email)}"></div>
+<label class="consent"><input type="checkbox" id="ok" ${S.ok?'checked':''}>أوافق على التواصل معي لتأكيد الموعد</label>`,
+()=>{const d=days[S.day];return `<h2>راجع حجزك</h2><p class="sub">تأكد من التفاصيل قبل التأكيد</p><div class="sum">
+<div><span>الجلسة</span><b>${esc(S.svc)}</b></div><div><span>الطريقة</span><b>${esc(S.way)}</b></div>
+<div><span>الموعد</span><b>${dn[d.getDay()]} ${d.getDate()} ${mn[d.getMonth()]} • ${esc(S.time)}</b></div>
+<div><span>الاسم</span><b>${esc(S.name)}</b></div><div><span>الجوال</span><b dir="ltr">${esc(S.phone)}</b></div><div><span>المنطقة</span><b>${esc(S.region)}</b></div></div>`},
+()=>`<div class="done"><div class="ok">✓</div><h2>تم استلام حجزك</h2><p class="sub">بنتواصل معك على جوالك لتأكيد الموعد.<br>نتمنى لك كل خير 🌿</p></div>`
+];
+const labels=['ابدأ الحجز','التالي','التالي','التالي','مراجعة الحجز','تأكيد الحجز','حجز جديد'];
+function valid(){if(step===1)return!!S.svc;if(step===2)return!!S.way;if(step===3)return S.day!==null&&!!S.time;return true}
+function render(){body.innerHTML=`<div class="screen">${views[step]()}</div>`;body.scrollTop=0;
+bar.style.width=(step===0?0:Math.min(step,N-1)/(N-1)*100)+'%';stepn.textContent=step>0&&step<6?`${step} من 5`:'';
+back.hidden=step===0||step===6;next.textContent=labels[step];next.disabled=!valid();}
+body.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+if(k==='day'){S.day=+v;S.time=''}else S[k]=v;render();
+if(k==='svc'||k==='way')setTimeout(()=>{step++;render()},220);});
+function checkForm(){S.name=document.getElementById('name').value.trim();S.phone=document.getElementById('phone').value.replace(/\D/g,'');S.region=document.getElementById('region').value;S.email=document.getElementById('email').value.trim();S.ok=document.getElementById('ok').checked;
+const a=!!S.name,b=/^05\d{8}$/.test(S.phone),c=!!S.region;
+document.getElementById('fn').classList.toggle('bad',!a);document.getElementById('fp').classList.toggle('bad',!b);document.getElementById('fr').classList.toggle('bad',!c);
+if(a&&b&&c&&!S.ok){document.querySelector('.consent').style.color='#B3261E'}return a&&b&&c&&S.ok}
+next.addEventListener('click',()=>{if(step===4&&!checkForm())return;if(step===5){send();return}if(step===6){Object.assign(S,{svc:'',way:'',day:null,time:''});step=0}else step++;render()});
+back.addEventListener('click',()=>{if(step===4)checkForm();step--;render()});
+function send(){if(sending)return;sending=true;next.disabled=true;next.textContent='جاري الإرسال…';
+const d=days[S.day];const f={q3_q3_textbox1:S.name,q13_input13:S.phone,q14_region:S.region,q11_input11:S.email,q5_q5_radio3:S.svc,q6_q6_radio4:wayVal[S.way]||S.way,
+'q7_q7_appointment5[implementation]':'new','q7_q7_appointment5[date]':ymd(d)+' '+t24[S.time],'q7_q7_appointment5[duration]':'45','q7_q7_appointment5[timezone]':'Asia/Riyadh (GMT+03:00)',
+q9_q9_widget_TermsAndConditions7:'أوافق',formID:FORM,website:'',submitSource:'app'};
+const fr=document.createElement('iframe');fr.name='jfsend';fr.style.display='none';document.body.appendChild(fr);
+const fm=document.createElement('form');fm.method='post';fm.action='https://submit.jotform.com/submit/'+FORM;fm.target='jfsend';fm.acceptCharset='utf-8';
+for(const[k,v]of Object.entries(f)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)}
+document.body.appendChild(fm);let fin=false;const ok=()=>{if(fin)return;fin=true;sending=false;step=6;render();loadAvail()};
+fr.addEventListener('load',ok);setTimeout(ok,8000);fm.submit();}
+function loadAvail(){const s=ymd(days[0]),e=ymd(days[days.length-1]);
+fetch(`https://api.jotform.com/form/${FORM}/get-appointments?qid=7&timezone=${encodeURIComponent('Asia/Riyadh (GMT+03:00)')}&startDate=${s}&endDate=${e}`).then(r=>r.json()).then(j=>{avail=j.content||null;if(step===3)render()}).catch(()=>{})}
+loadAvail();
+render();
+}
+</script>
+</body>
+</html>

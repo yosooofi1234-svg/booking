@@ -146,7 +146,7 @@ back.addEventListener('click',()=>{if(step===4)checkForm();step--;render()});
 function send(){if(sending)return;sending=true;next.disabled=true;next.textContent='جاري الإرسال…';
 const d=days[S.day];const f={q3_q3_textbox1:S.name,q13_input13:S.phone,q14_region:S.region,q11_input11:S.email,q5_q5_radio3:S.svc,q6_q6_radio4:wayVal[S.way]||S.way,
 'q7_q7_appointment5[implementation]':'new','q7_q7_appointment5[date]':ymd(d)+' '+t24[S.time],'q7_q7_appointment5[duration]':'45','q7_q7_appointment5[timezone]':'Asia/Riyadh (GMT+03:00)',
-q9_q9_widget_TermsAndConditions7:'أوافق',formID:FORM,website:'',submitSource:'app'};
+q9_q9_widget_TermsAndConditions7:'أوافق','q16_fullName[first]':S.name,formID:FORM,website:'',submitSource:'app'};
 const fr=document.createElement('iframe');fr.name='jfsend';fr.style.display='none';document.body.appendChild(fr);
 const fm=document.createElement('form');fm.method='post';fm.action='https://submit.jotform.com/submit/'+FORM;fm.target='jfsend';fm.acceptCharset='utf-8';
 for(const[k,v]of Object.entries(f)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)}
